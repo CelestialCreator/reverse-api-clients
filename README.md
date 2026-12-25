@@ -12,7 +12,9 @@ generation (HappyHorse, HappyWan, Wan, Seedance models) via the site's web API.
 ```bash
 pip install git+https://github.com/CelestialCreator/qwen-create-client.git
 # optional, only for the browser login flow:
-pip install "qwen-create-client[login]" && playwright install chromium
+pip install "git+https://github.com/CelestialCreator/qwen-create-client.git[login]" && playwright install chromium
+
+# (not on PyPI yet — use the git URLs above)
 ```
 
 ## Login
