@@ -15,9 +15,9 @@ generation (HappyHorse, HappyWan, Wan, Seedance models) via the site's web API.
 ## Install
 
 ```bash
-pip install git+https://github.com/CelestialCreator/qwen-create-client.git
+pip install git+https://github.com/CelestialCreator/reverse-api-clients.git
 # optional, only for the browser login flow:
-pip install "git+https://github.com/CelestialCreator/qwen-create-client.git[login]" && playwright install chromium
+pip install "git+https://github.com/CelestialCreator/reverse-api-clients.git[login]" && playwright install chromium
 
 # (not on PyPI yet — use the git URLs above)
 ```
@@ -67,7 +67,7 @@ v = c.video_from_frame("the fox starts running", material_id="...")
 ### As a pi package (skill)
 
 ```bash
-pi install git:github.com/CelestialCreator/qwen-create-client
+pi install git:github.com/CelestialCreator/reverse-api-clients
 ```
 
 Adds the `qwen-create` skill so the agent can drive the CLI for you.

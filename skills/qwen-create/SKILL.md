@@ -10,7 +10,7 @@ Generate AI images/videos on create.qwen.com from pi, via the `qwen-create` CLI.
 ## Setup (once)
 
 ```bash
-pip install git+https://github.com/CelestialCreator/qwen-create-client.git          # or: pip install git+https://github.com/CelestialCreator/qwen-create-client
+pip install git+https://github.com/CelestialCreator/reverse-api-clients.git          # or: pip install git+https://github.com/CelestialCreator/reverse-api-clients
 pip install playwright && playwright install chromium   # only for `login`
 qwen-create login                      # opens a browser; log in; tokens saved to ~/.config/qwen-create/.env
 ```
