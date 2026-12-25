@@ -1,11 +1,16 @@
-# qwen-create-client
+# reverse-api-clients
 
-Unofficial Python client + CLI for [Qwen Create](https://create.qwen.com) — AI image and video
-generation (HappyHorse, HappyWan, Wan, Seedance models) via the site's web API.
+Unofficial reverse-engineered Python clients for web AI services. Currently:
+[Qwen Create](#qwen-create) · [Google Flow](#google-flow)
 
 > **Disclaimer:** reverse-engineered, unofficial. May violate the service's Terms of Service —
 > use at your own risk, on your own account, within your credit limits. May break when the site
-> changes. Not affiliated with Qwen/Alibaba.
+> changes. Not affiliated with Qwen/Alibaba/Google.
+
+## Qwen Create
+
+Unofficial Python client + CLI for [Qwen Create](https://create.qwen.com) — AI image and video
+generation (HappyHorse, HappyWan, Wan, Seedance models) via the site's web API.
 
 ## Install
 
@@ -85,3 +90,18 @@ Errors: `15001` = insufficient credits (daily refresh), `1003` = video submit th
 - Token lifetime ~15 min; auto-refreshed. Rotated `auth-session` cookie persisted to .env.
 - Upload of local files is browser-only (the site's security SDK signs uploads); the CLI
   therefore works with materialIds from existing assets or website-uploaded files.
+
+## Google Flow
+
+Reverse-engineered client for [Google Flow](https://flow.google.com) (Veo/Omni image & video
+generation). Auth via a persistent browser profile + in-page requests (pure `requests` gets
+401 — TLS fingerprint enforcement). Hand-crafted webchannel POSTs are dead (Google kills
+channels it didn't build), so the client lets the app send and rewrites its XHR body in flight.
+
+```bash
+python google_flow/flow_client.py generate --mode video --prompt "a paper boat in the rain" --save out/boat.mp4
+python google_flow/flow_client.py generate --mode image --prompt "a red cube on a white table"
+python google_flow/flow_client.py projects   # list projects
+```
+
+Details, wire shapes, and gotchas: [google_flow/README.md](google_flow/README.md).

@@ -7,3 +7,7 @@ dist/
 .pw-profile/
 capture.jsonl
 *.har
+# flow client artifacts
+google_flow/.pw-profile/
+google_flow/out/
+__pycache__/
