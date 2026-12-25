@@ -59,10 +59,10 @@ r = c.generate_image("a blue whale breaching", model="qwen3")
 v = c.video_from_frame("the fox starts running", material_id="...")
 ```
 
-### As a pi package
+### As a pi package (skill)
 
 ```bash
-pi install git:github.com/CelestialCreator/qwen-create-client/tree/main/pi-package
+pi install git:github.com/CelestialCreator/qwen-create-client
 ```
 
 Adds the `qwen-create` skill so the agent can drive the CLI for you.
