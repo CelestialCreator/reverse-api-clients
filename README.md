@@ -10,7 +10,7 @@ generation (HappyHorse, HappyWan, Wan, Seedance models) via the site's web API.
 ## Install
 
 ```bash
-pip install qwen-create-client
+pip install git+https://github.com/CelestialCreator/qwen-create-client.git
 # optional, only for the browser login flow:
 pip install "qwen-create-client[login]" && playwright install chromium
 ```
@@ -60,7 +60,7 @@ v = c.video_from_frame("the fox starts running", material_id="...")
 ### As a pi package
 
 ```bash
-pi install git:github.com/<user>/qwen-create-client/tree/main/pi-package
+pi install git:github.com/CelestialCreator/qwen-create-client/tree/main/pi-package
 ```
 
 Adds the `qwen-create` skill so the agent can drive the CLI for you.
