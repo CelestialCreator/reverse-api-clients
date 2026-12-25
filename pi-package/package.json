@@ -1,0 +1,5 @@
+{
+  "name": "pi-qwen-create",
+  "version": "0.1.0",
+  "description": "Pi skill for Qwen Create image/video generation via the qwen-create CLI"
+}
