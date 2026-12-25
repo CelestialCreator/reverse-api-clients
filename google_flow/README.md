@@ -8,6 +8,9 @@ Auth via browser profile (`.pw-profile`, persistent Chromium context) + in-page
 requests. Pure `requests` gets 401 (TLS fingerprint enforcement).
 
 ```bash
+# one-time Google sign-in (headed browser; profile -> .pw-profile/)
+python google_flow/flow_client.py login
+
 # generation (video: returns project + signed CDN url; --save downloads the clip)
 python google_flow/flow_client.py generate --mode video --prompt "a paper boat in the rain" --timeout 300 --save out/boat.mp4
 python google_flow/flow_client.py generate --mode image --prompt "a red cube on a white table"  # returns image url (flow.google.com/asb/*)

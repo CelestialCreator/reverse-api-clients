@@ -239,13 +239,25 @@ class FlowClient:
 def main():
     import argparse
     p = argparse.ArgumentParser(description="Google Flow client (reverse-engineered)")
-    p.add_argument("cmd", choices=["models", "projects", "generate"])
+    p.add_argument("cmd", choices=["login", "models", "projects", "generate"])
     p.add_argument("--prompt", default="a cat walking in the rain")
     p.add_argument("--mode", choices=["image", "video"], default="image")
     p.add_argument("--timeout", type=int, default=360)
     p.add_argument("--save", default=None,
                    help="video mode: also download the clip to this path")
     a = p.parse_args()
+    if a.cmd == "login":
+        # one-time interactive Google sign-in; persists into .pw-profile
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            ctx = pw.chromium.launch_persistent_context(str(PROFILE), headless=False)
+            page = ctx.new_page()
+            page.goto(FLOW_URL + "/", timeout=60000)
+            print("Log in with Google in the opened window…")
+            page.wait_for_selector(".ProseMirror", timeout=300000)
+            print("logged in — profile saved to", PROFILE)
+            ctx.close()
+        return
     c = FlowClient()
     try:
         if a.cmd == "models":
